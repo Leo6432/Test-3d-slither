@@ -86,7 +86,7 @@
       z-index: 10;
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three.min.js"></script>
 </head>
 <body>
   <div id="app"></div>
@@ -360,12 +360,13 @@
 
       // Si les flèches sont utilisées, elles priment sur la souris
       let targetAngle;
+      let mouseNorm = 0;
       if (arrowTurn !== 0) {
         targetAngle = player.heading + arrowTurn * TURN_SPEED * 2;
       } else if (keys.ArrowUp) {
         targetAngle = player.heading;
       } else {
-        const mouseNorm = Math.min(1, Math.hypot(mouse.x, mouse.y) * 1.8);
+        mouseNorm = Math.min(1, Math.hypot(mouse.x, mouse.y) * 1.8);
         const dirX = right.x * mouse.x - camDir.x * mouse.y * mouseNorm;
         const dirZ = right.z * mouse.x - camDir.z * mouse.y * mouseNorm;
         targetAngle = Math.atan2(dirX, dirZ);
